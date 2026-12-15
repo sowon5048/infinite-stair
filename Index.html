@@ -1,0 +1,1961 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+
+<style>
+
+/* =========================
+   전체 화면 디자인
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #FFF8E9;
+    color: #26314E;
+    font-family: system-ui, sans-serif;
+}
+
+main {
+    max-width: 1180px;
+    margin: auto;
+    padding: 16px 28px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.brand {
+    font-size: 29px;
+    font-weight: 900;
+    color: #254AC4;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: clamp(35px, 5vw, 58px);
+    margin: 3px 0;
+    letter-spacing: -3px;
+}
+
+h2 {
+    margin-top: 0;
+}
+
+p {
+    margin: 8px 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.muted {
+    color: #667085;
+    font-size: 14px;
+}
+
+
+/* =========================
+   메인 화면
+========================= */
+
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 22px;
+}
+
+section {
+    background: #FFFFFF;
+    border: 2px solid #254AC4;
+    border-radius: 20px;
+    padding: 24px;
+}
+
+#rankPanel {
+    border-color: #E5B942;
+}
+
+label {
+    display: block;
+    font-weight: 800;
+    margin-top: 12px;
+}
+
+input, button {
+    width: 100%;
+    font: inherit;
+    border-radius: 10px;
+    padding: 13px;
+    margin: 5px 0;
+}
+
+input {
+    background: #F9FBFF;
+    border: 1px solid #B8C3DF;
+}
+
+button {
+    border: none;
+    background: #254AC4;
+    color: white;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: default;
+}
+
+.secondary {
+    background: #EDF1FF;
+    color: #254AC4;
+}
+
+.preview {
+    background: #E8F3FF;
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+}
+
+.preview svg {
+    width: 100%;
+    max-width: 330px;
+    height: 145px;
+}
+
+#message {
+    color: #BD382F;
+    min-height: 22px;
+}
+
+
+/* =========================
+   리더보드
+========================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    text-align: left;
+    padding: 13px 7px;
+    border-bottom: 1px solid #EEEEEE;
+}
+
+th {
+    color: #667085;
+}
+
+td:last-child {
+    color: #254AC4;
+    font-weight: 900;
+}
+
+.first {
+    background: #FFF0B0;
+    font-weight: 800;
+}
+
+
+/* =========================
+   게임 화면
+========================= */
+
+#game {
+    max-width: 850px;
+    margin: auto;
+    padding: 16px;
+    outline: none;
+    text-align: center;
+}
+
+#player {
+    font-size: 19px;
+    margin: 0 0 8px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 9px 0;
+}
+
+.stat {
+    border: 1px solid #D2D9E8;
+    background: #F9FBFF;
+    border-radius: 10px;
+    padding: 7px;
+    font-size: 13px;
+}
+
+.value {
+    display: block;
+    color: #254AC4;
+    font-size: 27px;
+    font-weight: 900;
+}
+
+
+/* =========================
+   시간 게이지
+========================= */
+
+.meter {
+    height: 18px;
+    margin: 10px 0;
+    background: #E0D9C9;
+    border-radius: 7px;
+    border: 2px solid #C7BDAB;
+    overflow: hidden;
+}
+
+#fill {
+    height: 100%;
+    width: 100%;
+    background: #64B64A;
+}
+
+
+/* =========================
+   Canvas 게임 화면
+========================= */
+
+canvas {
+    display: block;
+    width: 100%;
+    max-height: 43vh;
+    object-fit: contain;
+    background: #E8F3FF;
+    border: 2px solid #254AC4;
+    border-radius: 12px;
+    outline: none;
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.turn {
+    background: #F5CD50;
+    color: #533D0B;
+}
+
+.climb {
+    background: #254AC4;
+    color: white;
+}
+
+#status {
+    min-height: 24px;
+    font-size: 16px;
+    font-weight: 800;
+    margin: 8px 0;
+    color: #254AC4;
+}
+
+#gameMessage {
+    color: #BD382F;
+    font-size: 14px;
+}
+
+
+/* =========================
+   도전 기록
+========================= */
+
+.records {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 10px 0;
+}
+
+.record {
+    background: #F7F8FC;
+    border: 1px solid #D2D9E8;
+    border-radius: 9px;
+    padding: 8px 3px;
+    font-size: 12px;
+}
+
+.record b {
+    display: block;
+    font-size: 22px;
+    color: #254AC4;
+}
+
+.record.best {
+    background: #FFF0B0;
+    border-color: #E5B942;
+}
+
+
+/* =========================
+   최종 결과 화면
+========================= */
+
+#result {
+    max-width: 750px;
+    margin: auto;
+    text-align: center;
+}
+
+.resultBox {
+    background: #FFF0B0;
+    border: 2px solid #E5B942;
+    border-radius: 15px;
+    padding: 25px;
+}
+
+#finalScore {
+    font-size: 75px;
+    font-weight: 900;
+    color: #254AC4;
+    line-height: 1.2;
+}
+
+#finalRank {
+    font-size: 25px;
+    font-weight: 900;
+    color: #254AC4;
+}
+
+
+/* =========================
+   작은 화면 대응
+========================= */
+
+@media(max-width: 720px) {
+
+    main {
+        padding: 12px;
+    }
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 15px;
+    }
+
+    .brand {
+        font-size: 22px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<main>
+
+<header>
+
+    <div class="brand">
+        CODE 오락실
+    </div>
+
+    <h1>무한의 계단</h1>
+
+    <p>
+        당신은 몇 계단까지 올라갈 수 있나요?
+    </p>
+
+</header>
+
+
+<!-- =====================
+     메인 화면
+====================== -->
+
+<div id="home" class="layout">
+
+    <section>
+
+        <h2>참가자 등록</h2>
+
+        <div class="preview">
+
+            <svg viewBox="0 0 300 150">
+
+                <rect width="300" height="150"
+                    rx="10" fill="#E8F3FF"/>
+
+                <ellipse cx="65" cy="25"
+                    rx="35" ry="11" fill="white"/>
+
+                <ellipse cx="240" cy="35"
+                    rx="40" ry="12" fill="white"/>
+
+                <g fill="#667D9E">
+
+                    <rect x="15" y="137"
+                        width="65" height="12"/>
+
+                    <rect x="65" y="108"
+                        width="65" height="12"/>
+
+                    <rect x="115" y="79"
+                        width="65" height="12"/>
+
+                    <rect x="165" y="50"
+                        width="65" height="12"/>
+
+                    <rect x="215" y="21"
+                        width="65" height="12"/>
+
+                </g>
+
+                <g fill="#FFFFFF">
+
+                    <rect x="15" y="137"
+                        width="65" height="5"/>
+
+                    <rect x="65" y="108"
+                        width="65" height="5"/>
+
+                    <rect x="115" y="79"
+                        width="65" height="5"/>
+
+                    <rect x="165" y="50"
+                        width="65" height="5"/>
+
+                    <rect x="215" y="21"
+                        width="65" height="5"/>
+
+                </g>
+
+                <rect x="134" y="29"
+                    width="30" height="8"
+                    fill="#F35B52"/>
+
+                <rect x="137" y="37"
+                    width="24" height="20"
+                    fill="#F1C69E"/>
+
+                <rect x="153" y="41"
+                    width="4" height="5"
+                    fill="#222222"/>
+
+                <rect x="134" y="57"
+                    width="28" height="15"
+                    fill="#254AC4"/>
+
+                <rect x="137" y="72"
+                    width="8" height="7"
+                    fill="#333333"/>
+
+                <rect x="151" y="72"
+                    width="8" height="7"
+                    fill="#333333"/>
+
+            </svg>
+
+        </div>
+
+        <form id="registration">
+
+            <label for="student">
+                학번
+            </label>
+
+            <input
+                id="student"
+                placeholder="예: 10101"
+                inputmode="numeric"
+                maxlength="5"
+                required
+            >
+
+            <label for="name">
+                이름
+            </label>
+
+            <input
+                id="name"
+                placeholder="홍길동"
+                maxlength="10"
+                required
+            >
+
+            <button id="join" type="submit">
+                게임 시작
+            </button>
+
+        </form>
+
+        <p>
+            1인당 4회 도전 /
+            최고 점수 인정
+        </p>
+
+        <p class="muted">
+            A: 방향 전환 / D: 계단 오르기
+        </p>
+
+        <p class="muted">
+            순위표에는 학년, 반,
+            가린 이름만 표시됩니다.
+        </p>
+
+        <p id="message" role="status"></p>
+
+    </section>
+
+
+    <!-- 리더보드 -->
+
+    <section id="rankPanel">
+
+        <h2>🏆 실시간 리더보드</h2>
+
+        <p class="muted">
+            4회 도전 완료 기준 /
+            높은 점수 순 /
+            동점 공동 순위
+        </p>
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>순위</th>
+                    <th>참가자</th>
+                    <th>최고 점수</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="board"></tbody>
+
+        </table>
+
+        <button
+            id="more"
+            class="secondary"
+        >
+            전체 순위 보기
+        </button>
+
+        <button
+            id="refresh"
+            class="secondary"
+        >
+            순위 새로고침
+        </button>
+
+        <p
+            id="rankMessage"
+            class="muted"
+            role="status"
+        ></p>
+
+    </section>
+
+</div>
+
+
+<!-- =====================
+     게임 화면
+====================== -->
+
+<section id="game" hidden tabindex="-1">
+
+    <h2 id="player"></h2>
+
+    <div class="stats">
+
+        <div class="stat">
+
+            현재 점수
+
+            <span class="value" id="score">
+                0
+            </span>
+
+        </div>
+
+        <div class="stat">
+
+            최고 기록
+
+            <span class="value" id="best">
+                0
+            </span>
+
+        </div>
+
+        <div class="stat">
+
+            도전 횟수
+
+            <span class="value" id="round">
+                1 / 4
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- 시간 게이지 -->
+
+    <div class="meter">
+
+        <div id="fill"></div>
+
+    </div>
+
+
+    <!-- 게임 그래픽 -->
+
+    <canvas
+        id="canvas"
+        width="760"
+        height="420"
+        tabindex="0"
+        aria-label="무한의 계단 게임 화면"
+    ></canvas>
+
+    <p id="status" role="status">
+        도전을 시작하세요!
+    </p>
+
+    <div class="controls">
+
+        <button
+            id="turn"
+            class="turn"
+            disabled
+        >
+            ↶ 방향 전환 (A)
+        </button>
+
+        <button
+            id="climb"
+            class="climb"
+            disabled
+        >
+            ↑ 오르기 (D)
+        </button>
+
+    </div>
+
+    <div class="records" id="records">
+    </div>
+
+    <button id="start">
+        1차 도전 시작
+    </button>
+
+    <p id="gameMessage" role="status"></p>
+
+    <p class="muted">
+        게임 중 새로고침하거나
+        종료하면 해당 도전은 0점 처리됩니다.
+    </p>
+
+</section>
+
+
+<!-- =====================
+     최종 결과 화면
+====================== -->
+
+<section id="result" hidden>
+
+    <h2 id="resultPlayer"></h2>
+
+    <p>4회 도전 완료!</p>
+
+    <div class="resultBox">
+
+        <div style="font-size:40px">
+            🏆
+        </div>
+
+        <p>최종 인정 기록</p>
+
+        <div id="finalScore">0</div>
+
+        <strong>계단 도달!</strong>
+
+    </div>
+
+    <div class="records" id="finalRecords">
+    </div>
+
+    <p>현재 순위</p>
+
+    <div id="finalRank">
+        조회 중...
+    </div>
+
+    <p id="resultMessage">
+        기록 저장 완료
+    </p>
+
+    <button id="next">
+        다음 참가자 →
+    </button>
+
+</section>
+
+</main>
+
+
+<script>
+
+/* =========================
+   게임 기본 설정
+========================= */
+
+const LIMIT = 4;
+
+// 오르기 확률 75%
+const KEEP_RATE = 0.75;
+
+// 초기 게이지 감소량
+const BASE_DRAIN = 0.2;
+
+// 계단 수에 따른 감소 가속
+const DRAIN_ACCEL = 0.004;
+
+// 계단당 게이지 회복량 12%
+const RECOVERY = 0.12;
+
+const $ = id =>
+    document.getElementById(id);
+
+const canvas = $('canvas');
+const ctx = canvas.getContext('2d');
+
+
+/* =========================
+   참가자 및 게임 변수
+========================= */
+
+let studentId = '';
+let playerName = '';
+let token = '';
+
+let records = [];
+
+let state = 'home';
+
+let stairs = [];
+let index = 0;
+let direction = 1;
+let score = 0;
+let energy = 1;
+
+let lastTime = 0;
+let frame = 0;
+
+let activeRound = 0;
+let expected = 0;
+let pendingScore = null;
+
+let rows = [];
+let expanded = false;
+let loading = false;
+
+
+/* =========================
+   계단 생성
+
+   현재 방향 유지 75%
+   방향 전환 25%
+========================= */
+
+function extend() {
+
+    while (stairs.length < index + 12) {
+
+        const x =
+            stairs[stairs.length - 1];
+
+        const prevDir =
+            stairs.length >= 2
+            ? x - stairs[stairs.length - 2]
+            : 1;
+
+        let d =
+            Math.random() < KEEP_RATE
+            ? prevDir
+            : -prevDir;
+
+        stairs.push(x + d);
+
+    }
+
+}
+
+
+/* =========================
+   새 도전 초기화
+========================= */
+
+function resetRound() {
+
+    stairs = [0];
+
+    index = 0;
+
+    direction = 1;
+
+    score = 0;
+
+    energy = 1;
+
+    extend();
+
+    update();
+
+    draw();
+
+}
+
+
+/* =========================
+   점수 및 시간 게이지
+========================= */
+
+function update() {
+
+    $('score').textContent = score;
+
+    $('best').textContent =
+        Math.max(0, score, ...records);
+
+    $('round').textContent =
+        Math.min(
+            LIMIT,
+            records.length + 1
+        ) + ' / ' + LIMIT;
+
+    const percent =
+        Math.max(0, energy * 100);
+
+    $('fill').style.width =
+        percent + '%';
+
+    if (energy > 0.5) {
+
+        $('fill').style.background =
+            '#64B64A';
+
+    } else if (energy > 0.25) {
+
+        $('fill').style.background =
+            '#F5BC32';
+
+    } else {
+
+        $('fill').style.background =
+            '#ED4B4B';
+
+    }
+
+}
+
+
+/* =========================
+   1~4차 기록 화면 표시
+========================= */
+
+function renderRecords(containerId, final = false) {
+
+    const box = $(containerId);
+
+    box.replaceChildren();
+
+    const best =
+        Math.max(0, ...records);
+
+    for (let i = 0; i < LIMIT; i++) {
+
+        const el =
+            document.createElement('div');
+
+        el.className = 'record';
+
+        if (
+            final &&
+            records[i] !== undefined &&
+            records[i] === best
+        ) {
+            el.classList.add('best');
+        }
+
+        el.textContent =
+            (i + 1) + '차 기록';
+
+        const number =
+            document.createElement('b');
+
+        number.textContent =
+            records[i] === undefined
+            ? '—'
+            : records[i];
+
+        el.appendChild(number);
+
+        box.appendChild(el);
+
+    }
+
+}
+
+
+/* =========================
+   게임 배경 및 그래픽
+========================= */
+
+function draw() {
+
+    const W = canvas.width;
+    const H = canvas.height;
+
+    const centerX = W / 2;
+    const baseY = H - 90;
+
+    // 하늘 배경
+
+    ctx.fillStyle = '#E8F3FF';
+
+    ctx.fillRect(0, 0, W, H);
+
+
+    // 구름
+
+    ctx.fillStyle = '#FFFFFF';
+
+    for (let i = 0; i < 7; i++) {
+
+        const x =
+            ((i * 135 - index * 2) %
+            (W + 100) + W + 100) %
+            (W + 100) - 50;
+
+        const y =
+            35 + (i % 3) * 30;
+
+        ctx.beginPath();
+
+        ctx.ellipse(
+            x, y,
+            43, 13,
+            0, 0,
+            Math.PI * 2
+        );
+
+        ctx.fill();
+
+    }
+
+
+    // 도시 배경
+
+    for (let i = 0; i < 12; i++) {
+
+        const h =
+            85 + (i * 37 % 110);
+
+        const x = i * 68;
+
+        ctx.fillStyle =
+            i % 2
+            ? '#C3D9EC'
+            : '#D1E2F1';
+
+        ctx.fillRect(
+            x,
+            H - h,
+            58,
+            h
+        );
+
+        ctx.fillStyle = '#E9F4FF';
+
+        for (let j = 0; j < 4; j++) {
+
+            ctx.fillRect(
+                x + 13,
+                H - h + 10 + j * 25,
+                12,
+                12
+            );
+
+        }
+
+    }
+
+
+    // 계단 그리기
+    // 캐릭터를 화면 중심에 두고
+    // 주변 계단을 상대 좌표로 표시
+
+    for (
+        let j = Math.max(0, index - 2);
+        j < Math.min(stairs.length, index + 8);
+        j++
+    ) {
+
+        const x =
+            centerX +
+            (stairs[j] - stairs[index]) * 60;
+
+        const y =
+            baseY -
+            (j - index) * 45;
+
+        ctx.fillStyle = '#516C99';
+
+        ctx.fillRect(
+            x - 39,
+            y + 8,
+            78,
+            13
+        );
+
+        // 다음 계단은 노란색으로 강조
+
+        ctx.fillStyle =
+            j === index + 1
+            ? '#FFE092'
+            : '#FFFFFF';
+
+        ctx.fillRect(
+            x - 39,
+            y,
+            78,
+            9
+        );
+
+        ctx.strokeStyle = '#526E99';
+
+        ctx.strokeRect(
+            x - 39,
+            y,
+            78,
+            9
+        );
+
+    }
+
+
+    // 캐릭터 그리기
+
+    ctx.save();
+
+    ctx.translate(centerX, baseY);
+
+    // 바라보는 방향에 따라 좌우 반전
+
+    ctx.scale(direction, 1);
+
+
+    // 머리
+
+    ctx.fillStyle = '#42352D';
+
+    ctx.fillRect(-15, -61, 30, 17);
+
+
+    // 얼굴
+
+    ctx.fillStyle = '#F1C69E';
+
+    ctx.fillRect(-12, -48, 26, 23);
+
+
+    // 모자
+
+    ctx.fillStyle = '#ED5350';
+
+    ctx.fillRect(-18, -64, 32, 10);
+
+    ctx.fillRect(9, -56, 13, 6);
+
+
+    // 눈
+
+    ctx.fillStyle = '#252B40';
+
+    ctx.fillRect(7, -43, 5, 6);
+
+
+    // 몸
+
+    ctx.fillStyle = '#254AC4';
+
+    ctx.fillRect(-15, -25, 29, 17);
+
+
+    // 다리
+
+    ctx.fillStyle = '#223451';
+
+    ctx.fillRect(-12, -8, 9, 8);
+
+    ctx.fillRect(5, -8, 9, 8);
+
+    ctx.restore();
+
+
+    // 현재 바라보는 방향
+
+    ctx.fillStyle = '#254AC4';
+
+    ctx.font = 'bold 19px sans-serif';
+
+    ctx.textAlign = 'center';
+
+    ctx.fillText(
+
+        direction === 1
+        ? '바라보는 방향 →'
+        : '← 바라보는 방향',
+
+        centerX,
+
+        H - 25
+
+    );
+
+
+    // 대기 및 게임 종료 화면
+
+    if (state !== 'running') {
+
+        ctx.fillStyle =
+            'rgba(255,255,255,.94)';
+
+        ctx.fillRect(
+            centerX - 230,
+            125,
+            460,
+            125
+        );
+
+        ctx.strokeStyle = '#254AC4';
+
+        ctx.strokeRect(
+            centerX - 230,
+            125,
+            460,
+            125
+        );
+
+        ctx.fillStyle = '#254AC4';
+
+        ctx.font =
+            'bold 30px sans-serif';
+
+        let title = 'INFINITE STAIRS';
+
+        if (
+            state === 'between' ||
+            state === 'saving' ||
+            state === 'retry'
+        ) {
+            title = 'GAME OVER';
+        }
+
+        if (state === 'starting') {
+            title = 'READY';
+        }
+
+        ctx.fillText(
+            title,
+            centerX,
+            173
+        );
+
+        ctx.font =
+            'bold 19px sans-serif';
+
+        ctx.fillText(
+
+            state === 'between' ||
+            state === 'saving' ||
+            state === 'retry'
+
+            ? score + '계단 도달!'
+
+            : '몇 계단까지 올라갈 수 있을까요?',
+
+            centerX,
+
+            211
+
+        );
+
+    }
+
+}
+
+
+/* =========================
+   참가자 등록
+========================= */
+
+$('registration').onsubmit = e => {
+
+    e.preventDefault();
+
+    if (state !== 'home') return;
+
+    studentId =
+        $('student').value.trim();
+
+    playerName =
+        $('name').value.trim();
+
+    state = 'registering';
+
+    $('join').disabled = true;
+
+    $('message').textContent =
+        '참가자 확인 중...';
+
+    google.script.run
+
+        .withSuccessHandler(r => {
+
+            $('join').disabled = false;
+
+            token = r.token;
+
+            records = r.records;
+
+            if (r.completed) {
+
+                state = 'home';
+
+                $('message').textContent =
+                    '이미 4회 도전을 완료했습니다.';
+
+                loadBoard();
+
+                return;
+
+            }
+
+            $('home').hidden = true;
+
+            $('result').hidden = true;
+
+            $('game').hidden = false;
+
+            $('player').textContent =
+                playerName + ' 참가자';
+
+            ready();
+
+        })
+
+        .withFailureHandler(e => {
+
+            state = 'home';
+
+            $('join').disabled = false;
+
+            $('message').textContent =
+                e.message;
+
+        })
+
+        .register(
+            studentId,
+            playerName
+        );
+
+};
+
+
+/* =========================
+   게임 시작 대기
+========================= */
+
+function ready() {
+
+    state = 'ready';
+
+    $('start').hidden = false;
+
+    $('start').disabled = false;
+
+    $('start').textContent =
+        (records.length + 1) +
+        '차 도전 시작';
+
+    $('turn').disabled = true;
+
+    $('climb').disabled = true;
+
+    $('status').textContent =
+        '도전 시작 버튼을 눌러 주세요!';
+
+    $('gameMessage').textContent = '';
+
+    resetRound();
+
+    renderRecords('records');
+
+}
+
+
+/* =========================
+   게임 시작
+
+   서버에서 도전 횟수 확인 후 시작
+========================= */
+
+function begin() {
+
+    if (
+        state !== 'ready' &&
+        state !== 'between' &&
+        state !== 'startRetry'
+    ) return;
+
+    expected = records.length;
+
+    state = 'starting';
+
+    $('start').disabled = true;
+
+    $('status').textContent =
+        '도전 기회 확인 중...';
+
+    $('gameMessage').textContent = '';
+
+    google.script.run
+
+        .withSuccessHandler(r => {
+
+            activeRound = r.round;
+
+            state = 'running';
+
+            resetRound();
+
+            $('start').hidden = true;
+
+            $('turn').disabled = false;
+
+            $('climb').disabled = false;
+
+            $('status').textContent =
+                '다음 계단의 방향을 확인하세요!';
+
+            lastTime = performance.now();
+
+            frame =
+                requestAnimationFrame(tick);
+
+            canvas.focus();
+
+        })
+
+        .withFailureHandler(e => {
+
+            state = 'startRetry';
+
+            $('start').disabled = false;
+
+            $('start').textContent =
+                '도전 시작 재시도';
+
+            $('gameMessage').textContent =
+                e.message;
+
+        })
+
+        .startRound(
+            studentId,
+            token,
+            expected
+        );
+
+}
+
+
+/* =========================
+   시간 게이지 감소
+
+   점수가 높을수록 빠르게 감소
+========================= */
+
+function drain(now) {
+
+    const dt =
+        Math.max(
+            0,
+            (now - lastTime) / 1000
+        );
+
+    lastTime =
+        Math.max(now, lastTime);
+
+    const drainSpeed =
+        BASE_DRAIN +
+        score * DRAIN_ACCEL;
+
+    energy -= dt * drainSpeed;
+
+    if (energy <= 0) {
+
+        energy = 0;
+
+        endGame('시간 게이지 소진!');
+
+        return false;
+
+    }
+
+    return true;
+
+}
+
+
+/* =========================
+   시간 게이지 반복 갱신
+========================= */
+
+function tick(now) {
+
+    if (state !== 'running') return;
+
+    if (!drain(now)) return;
+
+    update();
+
+    frame =
+        requestAnimationFrame(tick);
+
+}
+
+
+/* =========================
+   캐릭터 이동
+========================= */
+
+function move(turn) {
+
+    if (state !== 'running') return;
+
+    if (!drain(performance.now())) {
+        return;
+    }
+
+    const nextDirection =
+        turn ? -direction : direction;
+
+    const correctDirection =
+        stairs[index + 1] -
+        stairs[index];
+
+    // 잘못된 방향으로 움직이면 종료
+
+    if (nextDirection !== correctDirection) {
+
+        endGame(
+            '잘못된 방향으로 이동했습니다!'
+        );
+
+        return;
+
+    }
+
+    direction = nextDirection;
+
+    index++;
+
+    score++;
+
+    // 정상적으로 계단을 오르면 회복
+
+    energy = Math.min(
+        1,
+        energy + RECOVERY
+    );
+
+    extend();
+
+    update();
+
+    draw();
+
+}
+
+
+/* =========================
+   게임 종료
+========================= */
+
+function endGame(message) {
+
+    if (state !== 'running') return;
+
+    cancelAnimationFrame(frame);
+
+    state = 'saving';
+
+    pendingScore = score;
+
+    $('turn').disabled = true;
+
+    $('climb').disabled = true;
+
+    $('status').textContent = message;
+
+    $('gameMessage').textContent =
+        score + '계단 · 기록 저장 중...';
+
+    update();
+
+    draw();
+
+    saveRecord();
+
+}
+
+
+/* =========================
+   게임 기록 저장
+========================= */
+
+function saveRecord() {
+
+    state = 'saving';
+
+    $('start').hidden = false;
+
+    $('start').disabled = true;
+
+    $('start').textContent =
+        '기록 저장 중...';
+
+    google.script.run
+
+        .withSuccessHandler(r => {
+
+            records = r.records;
+
+            pendingScore = null;
+
+            renderRecords('records');
+
+            if (records.length >= LIMIT) {
+
+                finish();
+
+                return;
+
+            }
+
+            state = 'between';
+
+            $('best').textContent =
+                Math.max(...records);
+
+            $('round').textContent =
+                records.length + ' / ' + LIMIT;
+
+            $('status').textContent =
+                records.length +
+                '차 도전 완료!';
+
+            $('gameMessage').textContent =
+                '기록 저장 완료 · 남은 기회 ' +
+                (LIMIT - records.length) +
+                '회';
+
+            $('start').disabled = false;
+
+            $('start').textContent =
+                (records.length + 1) +
+                '차 도전 시작';
+
+            draw();
+
+        })
+
+        .withFailureHandler(e => {
+
+            state = 'retry';
+
+            $('start').disabled = false;
+
+            $('start').textContent =
+                '기록 다시 저장';
+
+            $('gameMessage').textContent =
+                '저장 실패: ' + e.message;
+
+            draw();
+
+        })
+
+        .submit(
+            studentId,
+            token,
+            pendingScore,
+            activeRound
+        );
+
+}
+
+
+/* =========================
+   네 번의 도전 완료
+========================= */
+
+function finish() {
+
+    state = 'done';
+
+    $('game').hidden = true;
+
+    $('result').hidden = false;
+
+    $('resultPlayer').textContent =
+        playerName + ' 참가자';
+
+    const best = Math.max(...records);
+
+    $('finalScore').textContent = best;
+
+    renderRecords('finalRecords', true);
+
+    $('finalRank').textContent =
+        '조회 중...';
+
+    $('resultMessage').textContent =
+        '기록 저장 완료';
+
+    const currentToken = token;
+
+    google.script.run
+
+        .withSuccessHandler(list => {
+
+            if (
+                state !== 'done' ||
+                token !== currentToken
+            ) return;
+
+            const rank =
+                1 + list.filter(
+                    r => r.score > best
+                ).length;
+
+            $('finalRank').textContent =
+                rank + '위';
+
+        })
+
+        .withFailureHandler(() => {
+
+            if (
+                state !== 'done' ||
+                token !== currentToken
+            ) return;
+
+            $('finalRank').textContent =
+                '순위 조회 실패';
+
+            $('resultMessage').textContent =
+                '기록은 저장되었습니다. 메인 화면에서 순위를 확인하세요.';
+
+        })
+
+        .leaderboard();
+
+}
+
+
+/* =========================
+   게임 시작 및 재시도 버튼
+========================= */
+
+$('start').onclick = () => {
+
+    if (state === 'retry') {
+
+        saveRecord();
+
+    } else {
+
+        begin();
+
+    }
+
+};
+
+
+/* =========================
+   화면 조작 버튼
+========================= */
+
+$('turn').onclick = () => {
+
+    move(true);
+
+    canvas.focus();
+
+};
+
+$('climb').onclick = () => {
+
+    move(false);
+
+    canvas.focus();
+
+};
+
+
+/* =========================
+   키보드 입력 감지
+
+   A : 방향 전환 및 오르기
+   D : 현재 방향으로 오르기
+========================= */
+
+document.addEventListener(
+    'keydown',
+
+    e => {
+
+        if (
+            state !== 'running' ||
+            e.repeat
+        ) {
+            return;
+        }
+
+        if (e.code === 'KeyA') {
+
+            e.preventDefault();
+
+            move(true);
+
+        } else if (e.code === 'KeyD') {
+
+            e.preventDefault();
+
+            move(false);
+
+        }
+
+    }
+
+);
+
+
+/* =========================
+   다음 참가자
+========================= */
+
+$('next').onclick = () => {
+
+    if (state !== 'done') return;
+
+    cancelAnimationFrame(frame);
+
+    state = 'home';
+
+    studentId = '';
+
+    playerName = '';
+
+    token = '';
+
+    records = [];
+
+    score = 0;
+
+    pendingScore = null;
+
+    activeRound = 0;
+
+    $('result').hidden = true;
+
+    $('game').hidden = true;
+
+    $('home').hidden = false;
+
+    $('registration').reset();
+
+    $('message').textContent = '';
+
+    expanded = false;
+
+    loadBoard();
+
+    $('student').focus();
+
+};
+
+
+/* =========================
+   리더보드 화면에 표시
+========================= */
+
+function renderBoard() {
+
+    $('board').replaceChildren();
+
+    const visibleRows =
+        expanded
+        ? rows
+        : rows.slice(0, 5);
+
+    for (const r of visibleRows) {
+
+        const tr =
+            document.createElement('tr');
+
+        if (r.rank === 1) {
+
+            tr.className = 'first';
+
+        }
+
+        const values = [
+
+            r.rank,
+
+            r.name,
+
+            r.score + '계단'
+
+        ];
+
+        for (const v of values) {
+
+            const td =
+                document.createElement('td');
+
+            td.textContent = v;
+
+            tr.appendChild(td);
+
+        }
+
+        $('board').appendChild(tr);
+
+    }
+
+    $('more').textContent =
+        expanded
+        ? '상위 5명 보기'
+        : '전체 순위 보기';
+
+    $('rankMessage').textContent =
+        rows.length
+
+        ? '총 ' + rows.length + '명 참가'
+
+        : '아직 완료된 기록이 없습니다.';
+
+}
+
+
+/* =========================
+   서버에서 순위 가져오기
+========================= */
+
+function loadBoard() {
+
+    if (loading || $('home').hidden) {
+        return;
+    }
+
+    loading = true;
+
+    google.script.run
+
+        .withSuccessHandler(r => {
+
+            loading = false;
+
+            rows = r;
+
+            renderBoard();
+
+        })
+
+        .withFailureHandler(e => {
+
+            loading = false;
+
+            $('rankMessage').textContent =
+                '순위 조회 실패: ' + e.message;
+
+        })
+
+        .leaderboard();
+
+}
+
+
+/* =========================
+   리더보드 버튼
+========================= */
+
+$('more').onclick = () => {
+
+    expanded = !expanded;
+
+    renderBoard();
+
+};
+
+$('refresh').onclick = loadBoard;
+
+
+// 최초 접속 시 순위 불러오기
+
+loadBoard();
+
+
+// 15초마다 리더보드 자동 갱신
+
+setInterval(loadBoard, 15000);
+
+</script>
+
+</body>
+
+</html>
